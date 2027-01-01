@@ -67,7 +67,9 @@ footer{text-align:center;color:#777;font-size:11px;margin:35px 0}
 let searches=[
 ["Under Armour Hybrid",65],
 ["Nike Phenom Elite Running Division",35],
-["Nike Tech",100],
+[["Nike Tech – Ensemble (haut + bas)",40],
+["Nike Tech – Haut seul",23],
+["Nike Tech – Bas seul",23],
 ["Canada Goose",200]
 ];
 
