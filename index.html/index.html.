@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinted Radar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0d12;color:#f5f5f5;font-family:Arial,sans-serif;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;margin:15px 0 30px}
+h1{font-size:27px;margin:0}
+.green{color:#43dc91}
+.status{background:#17291f;color:#43dc91;padding:8px 12px;border-radius:20px;font-size:12px}
+h2{font-size:19px;margin-top:30px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#171a22;border:1px solid #292d38;border-radius:15px;padding:17px}
+.number{font-size:25px;font-weight:bold;margin-top:8px}
+.small{color:#9298a5;font-size:12px}
+.search{margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:bold;color:#43dc91}
+button{background:#43dc91;color:#08140e;border:0;padding:12px 17px;border-radius:10px;font-weight:bold}
+input{background:#10131a;border:1px solid #303541;color:white;padding:13px;border-radius:10px;width:100%;margin:7px 0}
+.result{margin-top:12px;background:#171a22;padding:15px;border-radius:13px}
+footer{text-align:center;color:#777;font-size:11px;margin:35px 0}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1>VINTED <span class="green">RADAR</span></h1>
+<div class="small">Ton radar à bonnes affaires</div>
+</div>
+<div class="status">● PRIVÉ</div>
+</header>
+
+<div class="stats">
+<div class="card">
+<div class="small">Recherches actives</div>
+<div class="number">4</div>
+</div>
+<div class="card">
+<div class="small">Alertes reçues</div>
+<div class="number green" id="alerts">0</div>
+</div>
+</div>
+
+<h2>Mes recherches</h2>
+<div id="searches"></div>
+
+<h2>Ajouter une recherche</h2>
+<div class="card">
+<input id="brand" placeholder="Nom du modèle ou de la marque">
+<input id="max" type="number" placeholder="Prix maximum en €">
+<button onclick="addSearch()">Ajouter</button>
+</div>
+
+<h2>Détection des annonces</h2>
+<div class="result">
+<div class="green">● Scanner non connecté</div>
+<p class="small">Tes critères sont prêts. Une source de données autorisée devra être connectée pour détecter les nouvelles annonces.</p>
+</div>
+
+<footer>VINTED RADAR · ESPACE PERSONNEL</footer>
+
+<script>
+let searches=[
+["Under Armour Hybrid",65],
+["Nike Phenom Elite Running Division",35],
+["Nike Tech",100],
+["Canada Goose",200]
+];
+
+function render(){
+document.getElementById("searches").innerHTML=searches.map((s,i)=>`
+<div class="card search">
+<div><strong>${s[0]}</strong><div class="small">Prix maximum</div></div>
+<div><span class="price">${s[1]} €</span>
+<button style="display:block;margin-top:8px" onclick="removeSearch(${i})">Retirer</button></div>
+</div>`).join("");
+}
+function addSearch(){
+let b=document.getElementById("brand").value.trim();
+let p=Number(document.getElementById("max").value);
+if(!b||!p||p<1)return;
+searches.push([b,p]);
+document.getElementById("brand").value="";
+document.getElementById("max").value="";
+render();
+}
+function removeSearch(i){
+searches.splice(i,1);
+render();
+}
+render();
+</script>
+</body>
+</html>
